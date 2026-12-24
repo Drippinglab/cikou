@@ -3556,7 +3556,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
 .st4i.hlb .vl{color:#2dd4bf}.st4i.hlb .bar i{background:#2dd4bf}
 .st4i.hpa .vl{color:#fb7185}.st4i.hpa .bar i{background:#fb7185}
 .st4i.int .vl{color:#a5b4fc}.st4i.int .bar i{background:#a5b4fc}
-.st4i.mny .vl{color:#ffc86b}.st4i.mny .bar i{background:#ffc86b}
+.st4i.mny .vl{color:#ffc86b;font-size:15px;letter-spacing:-.4px}.st4i.mny .bar i{background:#ffc86b}
 .st4i.up .vl{color:#5eead4}.st4i.dn .vl{color:#fda4af}
 /* \u5E38\u9A7B\u4E09\u680F\uFF1A\u5BB6\u65CF / \u53BB\u5411 / \u4EBA\u751F\u5730\u56FE\uFF08\u539F\u7248\u624B\u673A\u7AEF\u4E00\u76F4\u6302\u7740\u7684\u680F\u76EE\uFF0C\u6211\u4EEC\u53EA\u7559\u80FD\u7B97\u51FA\u771F\u6570\u7684\u4E09\u680F\uFF09 */
 .py-more{margin-top:10px;width:100%;padding:9px;border-radius:11px;border:1px dashed #2a3560;background:transparent;
@@ -3569,14 +3569,33 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
   font-size:12px;font-weight:700;cursor:pointer}
 .py-tab.on{background:rgba(255,180,84,.14);border-color:rgba(255,180,84,.55);color:#ffc86b}
 .py-panel{display:none}.py-panel.active{display:block}
+.shop-top{margin-top:6px;padding:9px 11px;border-radius:11px;background:rgba(255,200,107,.09);border:1px solid rgba(255,200,107,.28);display:flex;flex-direction:column;gap:2px}
+.shop-top b{font-size:16px;font-weight:900;color:#ffc86b;letter-spacing:.3px}
+.shop-top span{font-size:10.5px;color:#9aa4c8}
+.shop-lbl{margin:11px 0 2px;font-size:11px;font-weight:800;color:#8a93b8;letter-spacing:.8px}
 .shop-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.shop-row{display:flex;align-items:stretch;gap:5px}
+.shop-row .shop-item{flex:1}
 .shop-item{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 11px;border-radius:11px;
   border:1px solid #2a3560;background:rgba(28,36,62,.6);color:#e2e7f7;cursor:pointer}
 .shop-item b{font-size:13px;font-weight:800}
 .shop-item small{font-size:10.5px;color:#8a93b8;line-height:1.5}
 .shop-item em{font-style:normal;font-size:10.5px;color:#ffc86b;font-weight:700}
 .shop-item.off{opacity:.5;cursor:not-allowed}
+.shop-owned{font-size:10px;color:#5eead4;font-weight:700}
 .shop-why{font-size:10px;color:#7c86ad}
+.shop-grp{padding:9px 11px 9px}
+.shop-opts{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.shop-opt{flex:1 1 30%;min-width:96px;display:flex;flex-direction:column;gap:1px;align-items:flex-start;text-align:left;
+  padding:7px 8px;border-radius:9px;border:1px solid #35507a;background:rgba(40,62,104,.65);color:#e2e7f7;cursor:pointer}
+.shop-opt .on{font-size:11.5px;font-weight:700;color:#dbeafe}
+.shop-opt em{font-style:normal;font-size:10px;color:#ffc86b;font-weight:700}
+.shop-opt small{font-size:9px;color:#7c86ad}
+.shop-opt.off{opacity:.45;cursor:not-allowed}
+.shop-auto{flex:none;width:44px;border-radius:11px;border:1px solid #2a3560;background:transparent;color:#8a93b8;
+  font-size:10px;line-height:1.25;cursor:pointer;padding:4px 2px}
+.shop-auto.on{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.55);color:#5eead4}
+.shop-more{margin-top:8px;width:100%;padding:8px;border-radius:10px;border:1px dashed #2a3560;background:transparent;color:#9aa4c8;font-size:11.5px;cursor:pointer}
 .shop-empty{margin-top:10px;padding:14px 12px;border:1px dashed #2a3560;border-radius:12px;font-size:12.5px;color:#9aa4c8;text-align:center;line-height:1.7}
 .py-card{margin:11px 0 0;padding:11px 13px 12px;border-radius:14px;background:rgba(20,26,48,.6);border:1px solid #1f2745}
 .py-map{padding:9px 12px 10px;margin-top:10px}
@@ -4189,10 +4208,10 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     const scene = el("div", "py-scene");
     scene.id = "pyscene";
     const st4 = el("div", "py-st4");
-    for (const [cls, label, id] of [["hlb", "\u5065\u5EB7", "sthlb"], ["hap", "\u5E78\u798F", "sthpa"], ["int", "\u667A\u529B", "stint"], ["mny", "\u8D22\u5BCC", "stmny"]]) {
+    for (const [cls, label, id] of [["hlb", "\u5065\u5EB7", "sthlb"], ["hap", "\u5E78\u798F", "sthpa"], ["int", "\u667A\u529B", "stint"], ["mny", "\u50A8\u84C4\u7F50", "stmny"]]) {
       const c2 = el("div", "st4i " + cls);
       const lb = el("div", "lb", label);
-      const v = el("div", "vl mono");
+      const v = el("div", "vl mono" + (cls === "mny" ? " pot" : ""));
       v.id = id + "vl";
       const bar = el("div", "bar");
       const bi = el("i");
@@ -4852,8 +4871,12 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     silentDaily = 0;
     pendingRows = [];
     resetAmbient(currentSeed);
+    potYuan = potStart(origin.family);
     shopUsed = /* @__PURE__ */ new Map();
-    shopYearUsed = -1;
+    shopOwned = /* @__PURE__ */ new Set();
+    shopDating = false;
+    shopAuto = /* @__PURE__ */ new Set();
+    shopMoreOpen = false;
     skipCardOnce = false;
     reviveYearsLeft = 0;
     maxStreak = 0;
@@ -4868,6 +4891,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     revealLock = false;
     const p = game.state.props.current;
     lastProps = { CHR: p.charm, INT: p.intelligence, STR: p.strength, MNY: p.money, SPR: p.spirit };
+    mnySeen = p.money;
     syncAutoBtn();
     updateAxes(0, 0);
     renderScene();
@@ -5162,6 +5186,11 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
       MNY: after.money - before.money,
       SPR: after.spirit - before.spirit
     };
+    syncPot();
+    {
+      const inc = yearIncome(r.age, after);
+      if (inc.net) potYuan = Math.max(0, potYuan + inc.net);
+    }
     const text = yearText(r);
     let grade = 0;
     for (const id of r.events) {
@@ -5181,6 +5210,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     appendFeed(history[history.length - 1]);
     markOlderRows();
     renderLife();
+    runAutoShop(r.age);
     renderShop();
     renderMap();
     if (r.age > 0 && r.age % 10 !== 0) armAutoNext();
@@ -5695,7 +5725,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     const p = (_a = game == null ? void 0 : game.state) == null ? void 0 : _a.props.current;
     if (!p) return "";
     const items = [
-      { k: "\u8D22\u5BCC", v: p.money, t: "\u628A\u94B1\u6512\u4F4F\u7684\u4EBA" },
+      { k: "\u5BB6\u5E95", v: p.money, t: "\u628A\u94B1\u6512\u4F4F\u7684\u4EBA" },
       { k: "\u5E78\u798F", v: p.spirit, t: "\u65E5\u5B50\u8FC7\u5F97\u4E0B\u53BB\u7684\u4EBA" },
       { k: "\u5065\u5EB7", v: p.strength, t: "\u547D\u786C\u7684\u4EBA" },
       { k: "\u667A\u529B", v: p.intelligence, t: "\u60F3\u660E\u767D\u7684\u4EBA" },
@@ -5799,105 +5829,286 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     const rows = $id("feed").querySelectorAll(".ev");
     rows.forEach((r, i) => r.classList.toggle("old", i < rows.length - 1));
   }
-  var SHOP_ITEMS = [
-    { id: "s_study", name: "\u62A5\u4E2A\u73ED\u5B66\u95E8\u624B\u827A", note: "\u665A\u4E0A\u548C\u5468\u672B\u642D\u8FDB\u53BB\uFF0C\u6362\u4E00\u95E8\u5403\u996D\u7684\u672C\u4E8B", cost: 1, from: 18, to: 60, cd: 6, fx: { INT: 2, SPR: -1 }, log: "\u4F60\u62A5\u4E86\u4E2A\u73ED\uFF0C\u628A\u665A\u4E0A\u548C\u5468\u672B\u90FD\u642D\u4E86\u8FDB\u53BB\u3002" },
-    { id: "s_cloth", name: "\u7ED9\u81EA\u5DF1\u6DFB\u8EAB\u65B0\u8863\u88F3", note: "\u955C\u5B50\u524D\u591A\u7AD9\u4E00\u4F1A\u513F", cost: 1, from: 16, to: 72, cd: 4, fx: { CHR: 1, SPR: 1 }, log: "\u4F60\u7ED9\u81EA\u5DF1\u6DFB\u4E86\u8EAB\u65B0\u8863\u88F3\uFF0C\u51FA\u95E8\u524D\u591A\u7167\u4E86\u4E24\u773C\u955C\u5B50\u3002" },
-    { id: "s_meal", name: "\u5E26\u5BB6\u91CC\u4EBA\u4E0B\u987F\u9986\u5B50", note: "\u70B9\u51E0\u4E2A\u5E73\u65F6\u820D\u4E0D\u5F97\u70B9\u7684\u83DC", cost: 1, from: 18, to: 82, cd: 3, fx: { SPR: 2 }, log: "\u4F60\u5E26\u5BB6\u91CC\u4EBA\u4E0B\u4E86\u987F\u9986\u5B50\uFF0C\u70B9\u4E86\u51E0\u4E2A\u5E73\u65F6\u820D\u4E0D\u5F97\u70B9\u7684\u83DC\u3002" },
-    { id: "s_checkup", name: "\u5E26\u7236\u6BCD\u505A\u6B21\u4F53\u68C0", note: "\u67E5\u4E00\u67E5\uFF0C\u5FC3\u91CC\u8E0F\u5B9E", cost: 1, from: 25, to: 56, cd: 6, fx: { STR: 1, SPR: 1 }, log: "\u4F60\u5E26\u7236\u6BCD\u505A\u4E86\u6B21\u4F53\u68C0\uFF0C\u62A5\u544A\u4E0A\u6CA1\u4EC0\u4E48\u5927\u95EE\u9898\u3002" },
-    { id: "s_trip", name: "\u8BF7\u51E0\u5929\u5047\u51FA\u53BB\u8D70\u8D70", note: "\u6362\u4E2A\u5730\u65B9\u5F85\u51E0\u5929", cost: 2, from: 22, to: 62, cd: 6, fx: { SPR: 3, STR: 1 }, log: "\u4F60\u8BF7\u4E86\u51E0\u5929\u5047\uFF0C\u51FA\u53BB\u8D70\u4E86\u8D70\uFF0C\u56DE\u6765\u50CF\u6362\u4E86\u4E2A\u4EBA\u3002" },
-    { id: "s_appliance", name: "\u7ED9\u5BB6\u91CC\u6DFB\u4EF6\u7535\u5668", note: "\u4E00\u5BB6\u4EBA\u56F4\u7740\u770B\u4E86\u4E00\u4F1A\u513F", cost: 1, from: 20, to: 72, cd: 5, fx: { SPR: 1, INT: 1 }, log: "\u5BB6\u91CC\u6DFB\u4E86\u4EF6\u65B0\u7535\u5668\uFF0C\u4E00\u5BB6\u4EBA\u56F4\u7740\u770B\u4E86\u597D\u4E00\u4F1A\u513F\u3002" },
-    { id: "s_snack", name: "\u7F20\u7740\u5BB6\u91CC\u4E70\u5305\u96F6\u98DF", note: "\u6525\u5728\u624B\u91CC\u820D\u4E0D\u5F97\u4E00\u6B21\u5403\u5B8C", cost: 0, from: 5, to: 14, cd: 3, fx: { SPR: 1, MNY: -1 }, log: "\u4F60\u7F20\u7740\u5BB6\u91CC\u4E70\u4E86\u5305\u96F6\u98DF\uFF0C\u6525\u5728\u624B\u91CC\u820D\u4E0D\u5F97\u4E00\u6B21\u5403\u5B8C\u3002" },
-    { id: "s_save", name: "\u628A\u95F2\u94B1\u5B58\u8D77\u6765", note: "\u7701\u7740\u70B9\u82B1\uFF0C\u624B\u91CC\u7559\u4E2A\u5E95", cost: 0, from: 22, to: 55, cd: 8, fx: { MNY: 1, SPR: -1 }, log: "\u4F60\u628A\u95F2\u94B1\u5B58\u4E86\u8D77\u6765\uFF0C\u8FD9\u4E2A\u6708\u624B\u5934\u7D27\u5DF4\u4E86\u70B9\u3002" }
-  ];
+  var potYuan = 0;
+  var mnySeen = 0;
   var shopUsed = /* @__PURE__ */ new Map();
-  var shopYearUsed = -1;
+  var shopOwned = /* @__PURE__ */ new Set();
+  var shopDating = false;
+  var shopAuto = /* @__PURE__ */ new Set();
+  var shopMoreOpen = false;
+  var SHOP_ITEMS = [
+    { id: "s_snack", name: "\u7F20\u7740\u5BB6\u91CC\u4E70\u5305\u96F6\u98DF", note: "\u6525\u5728\u624B\u91CC\u820D\u4E0D\u5F97\u4E00\u6B21\u5403\u5B8C", cat: "\u5C0F\u65F6\u5019", from: 5, to: 14, cd: 3, price: 20, fx: { SPR: 1 }, log: "\u4F60\u7F20\u7740\u5BB6\u91CC\u4E70\u4E86\u5305\u96F6\u98DF\uFF0C\u6525\u5728\u624B\u91CC\u820D\u4E0D\u5F97\u4E00\u6B21\u5403\u5B8C\u3002", rank: () => 9 },
+    { id: "s_books", name: "\u4E70\u51E0\u672C\u4E00\u76F4\u60F3\u770B\u7684\u4E66", note: "\u653E\u5728\u5E8A\u5934\uFF0C\u7761\u524D\u7FFB\u51E0\u9875", cat: "\u5B66\u4E60", from: 12, to: 80, cd: 1, price: 120, fx: { INT: 1, SPR: 1 }, log: "\u4F60\u4E70\u4E86\u51E0\u672C\u4E00\u76F4\u60F3\u770B\u7684\u4E66\uFF0C\u7761\u524D\u7FFB\u51E0\u9875\u3002", auto: true, rank: () => 4 },
+    { id: "s_dinner", name: "\u5E26\u5BB6\u91CC\u4EBA\u4E0B\u987F\u9986\u5B50", note: "\u70B9\u51E0\u4E2A\u5E73\u65F6\u820D\u4E0D\u5F97\u70B9\u7684\u83DC", cat: "\u751F\u6D3B", from: 18, to: 82, cd: 1, price: 300, fx: { SPR: 2 }, log: "\u4F60\u5E26\u5BB6\u91CC\u4EBA\u4E0B\u4E86\u987F\u9986\u5B50\uFF0C\u70B9\u4E86\u51E0\u4E2A\u5E73\u65F6\u820D\u4E0D\u5F97\u70B9\u7684\u83DC\u3002", auto: true, rank: () => shopAge() >= 30 ? 6 : 4 },
+    { id: "s_party", name: "\u8BF7\u8001\u670B\u53CB\u4EEC\u5403\u4E00\u987F", note: "\u4E00\u684C\u4EBA\uFF0C\u559D\u5230\u6563\u573A", cat: "\u751F\u6D3B", from: 18, to: 68, cd: 1, price: 500, fx: { SPR: 2 }, log: "\u4F60\u628A\u8001\u670B\u53CB\u4EEC\u53EB\u51FA\u6765\u5403\u4E86\u4E00\u987F\uFF0C\u6563\u573A\u65F6\u7EA6\u597D\u4E0B\u6B21\u518D\u805A\u3002", auto: true, rank: () => 3 },
+    { id: "s_cloth", name: "\u7ED9\u81EA\u5DF1\u6DFB\u8EAB\u65B0\u8863\u88F3", note: "\u955C\u5B50\u524D\u591A\u7AD9\u4E00\u4F1A\u513F", cat: "\u751F\u6D3B", from: 16, to: 75, cd: 2, price: 400, fx: { CHR: 1, SPR: 1 }, log: "\u4F60\u7ED9\u81EA\u5DF1\u6DFB\u4E86\u8EAB\u65B0\u8863\u88F3\uFF0C\u51FA\u95E8\u524D\u591A\u7167\u4E86\u4E24\u773C\u955C\u5B50\u3002", rank: () => 4 },
+    { id: "s_checkup", name: "\u505A\u6B21\u5168\u8EAB\u4F53\u68C0", note: "\u67E5\u4E00\u67E5\uFF0C\u5FC3\u91CC\u8E0F\u5B9E", cat: "\u5065\u5EB7", from: 25, to: 82, cd: 1, price: 800, fx: { STR: 2, SPR: 1 }, log: "\u4F60\u505A\u4E86\u6B21\u5168\u8EAB\u4F53\u68C0\uFF0C\u62A5\u544A\u4E0A\u6CA1\u4EC0\u4E48\u5927\u95EE\u9898\uFF0C\u5FC3\u91CC\u8E0F\u5B9E\u4E86\u4E9B\u3002", auto: true, rank: () => shopCurrent().strength <= 5 || shopAge() >= 45 ? 8 : 5 },
+    { id: "s_fitness", name: "\u529E\u5F20\u5065\u8EAB\u5361", note: "\u4E0B\u73ED\u540E\u53BB\u8DD1\u4E00\u8EAB\u6C57", cat: "\u5065\u5EB7", from: 18, to: 60, cd: 2, price: 600, fx: { STR: 1, SPR: 1 }, log: "\u4F60\u529E\u4E86\u5F20\u5065\u8EAB\u5361\uFF0C\u4E0B\u73ED\u540E\u5E38\u53BB\u8DD1\u4E00\u8EAB\u6C57\u3002", rank: () => 3 },
+    { id: "s_course", name: "\u62A5\u4E2A\u73ED\u5B66\u95E8\u624B\u827A", note: "\u665A\u4E0A\u548C\u5468\u672B\u642D\u8FDB\u53BB\uFF0C\u6362\u4E00\u95E8\u5403\u996D\u7684\u672C\u4E8B", cat: "\u5B66\u4E60", from: 18, to: 55, cd: 3, price: 1500, fx: { INT: 2, SPR: -1 }, log: "\u4F60\u62A5\u4E86\u4E2A\u73ED\uFF0C\u628A\u665A\u4E0A\u548C\u5468\u672B\u90FD\u642D\u4E86\u8FDB\u53BB\u3002", rank: () => shopAge() <= 35 ? 5 : 2 },
+    { id: "s_trip", name: "\u51FA\u53BB\u65C5\u6E38\u4E00\u8D9F", note: "\u6362\u4E2A\u5730\u65B9\u5F85\u51E0\u5929 \xB7 \u5148\u9009\u548C\u8C01\u53BB", cat: "\u751F\u6D3B", from: 20, to: 72, cd: 2, price: 0, fx: {}, log: "", opts: [
+      { key: "solo", name: "\u81EA\u5DF1\u8D70", price: 2e3, fx: { SPR: 2, STR: 1 }, log: "\u4F60\u4E00\u4E2A\u4EBA\u8BF7\u4E86\u51E0\u5929\u5047\uFF0C\u51FA\u53BB\u8D70\u4E86\u8D70\uFF0C\u56DE\u6765\u50CF\u6362\u4E86\u4E2A\u4EBA\u3002" },
+      { key: "friend", name: "\u7EA6\u4E0A\u670B\u53CB", price: 2800, fx: { SPR: 3, STR: 1 }, log: "\u4F60\u7EA6\u4E0A\u670B\u53CB\u51FA\u53BB\u73A9\u4E86\u4E00\u8D9F\uFF0C\u56DE\u6765\u50CF\u6362\u4E86\u4E2A\u4EBA\u3002" },
+      { key: "family", name: "\u5E26\u4E0A\u5BB6\u91CC\u4EBA", price: 3800, fx: { SPR: 3, STR: 1 }, log: "\u4F60\u5E26\u7740\u5BB6\u91CC\u4EBA\u51FA\u53BB\u73A9\u4E86\u4E00\u8D9F\uFF0C\u4E00\u8DEF\u4E0A\u90FD\u5728\u62CD\u7167\u3002" }
+    ], rank: () => 5 },
+    { id: "s_parents", name: "\u7ED9\u7238\u5988\u656C\u4EFD\u5B5D\u5FC3", note: "\u9009\u600E\u4E48\u656C", cat: "\u5BB6\u4EBA", from: 18, to: 60, cd: 2, price: 0, fx: {}, log: "", opts: [
+      { key: "cloth", name: "\u7ED9\u4ED6\u4EEC\u6DFB\u8EAB\u65B0\u8863\u88F3", price: 500, fx: { SPR: 2 }, log: "\u4F60\u7ED9\u7238\u5988\u5404\u6DFB\u4E86\u4E00\u8EAB\u65B0\u8863\u88F3\uFF0C\u4ED6\u4EEC\u5634\u4E0A\u8BF4\u6D6A\u8D39\uFF0C\u8F6C\u5934\u5C31\u7A7F\u4E0A\u4E86\u3002" },
+      { key: "check", name: "\u5E26\u4ED6\u4EEC\u53BB\u4F53\u68C0", price: 1500, fx: { SPR: 2, STR: 1 }, log: "\u4F60\u5E26\u7238\u5988\u53BB\u505A\u4E86\u6B21\u4F53\u68C0\uFF0C\u62A5\u544A\u4E0A\u6CA1\u4EC0\u4E48\u5927\u95EE\u9898\u3002" },
+      { key: "money", name: "\u5BC4\u4E00\u7B14\u94B1\u56DE\u5BB6", price: 3e3, fx: { SPR: 2 }, log: "\u4F60\u7ED9\u5BB6\u91CC\u5BC4\u4E86\u4E00\u7B14\u94B1\uFF0C\u7535\u8BDD\u90A3\u5934\u8BF4\u4E86\u534A\u5929\u4E0D\u7528\u3002" }
+    ], rank: () => shopAge() >= 25 && shopAge() <= 50 ? 6 : 3 },
+    { id: "s_meet", name: "\u4E3B\u52A8\u627E\u4E2A\u5BF9\u8C61", note: "\u5148\u9009\u600E\u4E48\u8BA4\u8BC6 \xB7 \u6210\u4E86\u5C31\u80FD\u529E\u5A5A\u4E8B", cat: "\u6210\u5BB6", from: 20, to: 45, cd: 2, price: 0, fx: {}, log: "", need: () => !choiceCtx.flags.married && !shopDating, opts: [
+      { key: "friend", name: "\u6258\u670B\u53CB\u4ECB\u7ECD", price: 500, fx: { SPR: 1 }, log: "\u4F60\u6258\u670B\u53CB\u5E2E\u5FD9\u7559\u610F\uFF0C\u6CA1\u8FC7\u591A\u4E45\u5C31\u6709\u4EBA\u7EA6\u4F60\u89C1\u9762\u3002", dating: true },
+      { key: "agency", name: "\u53BB\u5A5A\u4ECB\u6240\u6302\u4E2A\u53F7", price: 2e3, fx: { SPR: 1 }, log: "\u4F60\u53BB\u5A5A\u4ECB\u6240\u6302\u4E86\u53F7\uFF0C\u89C1\u4E86\u51E0\u4E2A\u6761\u4EF6\u8FD8\u5408\u9002\u7684\u4EBA\u3002", dating: true },
+      { key: "corner", name: "\u53BB\u76F8\u4EB2\u89D2\u8F6C\u8F6C", price: 300, fx: { SPR: 1 }, log: "\u4F60\u53BB\u76F8\u4EB2\u89D2\u8F6C\u4E86\u4E00\u5708\uFF0C\u8FD8\u771F\u78B0\u4E0A\u4E86\u4E00\u4E2A\u804A\u5F97\u6765\u7684\u3002", dating: true }
+    ], rank: () => 8 },
+    { id: "s_wed", name: "\u628A\u5A5A\u4E8B\u529E\u4E86", note: "\u5148\u9009\u600E\u4E48\u529E \xB7 \u529E\u4E86\u5F80\u540E\u5C31\u6709\u4EBA\u4E00\u8D77\u5403\u996D\u4E86", cat: "\u6210\u5BB6", from: 20, to: 50, cd: 1, price: 0, fx: {}, log: "", need: () => shopDating && !choiceCtx.flags.married, opts: [
+      { key: "simple", name: "\u9886\u4E2A\u8BC1\uFF0C\u4E24\u5BB6\u4EBA\u5403\u987F\u996D", price: 3e3, fx: { SPR: 3 }, log: "\u4F60\u548C\u5BF9\u8C61\u9886\u4E86\u8BC1\uFF0C\u4E24\u5BB6\u4EBA\u5750\u5728\u4E00\u8D77\u5403\u4E86\u987F\u996D\u3002", marry: true },
+      { key: "banquet", name: "\u6446\u51E0\u684C\u9152\u5E2D\uFF0C\u8BF7\u4EB2\u53CB", price: 15e3, fx: { SPR: 5, CHR: 1 }, log: "\u4F60\u6446\u4E86\u9152\u5E2D\uFF0C\u8BF7\u4E86\u4EB2\u53CB\uFF0C\u70ED\u70ED\u95F9\u95F9\u628A\u5A5A\u7ED3\u4E86\u3002", marry: true }
+    ], rank: () => 10 },
+    { id: "s_phone", name: "\u4E70\u90E8\u624B\u673A", note: "\u8D70\u5230\u54EA\u513F\u90FD\u63E3\u5728\u515C\u91CC", cat: "\u5927\u4EF6", from: 18, to: 75, cd: 99, once: true, price: 1500, fx: { SPR: 2 }, log: "\u4F60\u4E70\u4E86\u90E8\u65B0\u624B\u673A\uFF0C\u8D70\u5230\u54EA\u513F\u90FD\u63E3\u5728\u515C\u91CC\u3002", rank: () => 5 },
+    { id: "s_tv", name: "\u5BB6\u91CC\u6DFB\u53F0\u7535\u89C6", note: "\u4E00\u5BB6\u4EBA\u56F4\u7740\u770B\u4E86\u4E00\u665A\u4E0A", cat: "\u5927\u4EF6", from: 20, to: 75, cd: 99, once: true, price: 2e3, fx: { SPR: 2 }, log: "\u5BB6\u91CC\u6DFB\u4E86\u53F0\u65B0\u7535\u89C6\uFF0C\u4E00\u5BB6\u4EBA\u56F4\u7740\u770B\u4E86\u4E00\u665A\u4E0A\u3002", rank: () => 4 },
+    { id: "s_pc", name: "\u4E70\u53F0\u7535\u8111", note: "\u665A\u4E0A\u5BF9\u7740\u5C4F\u5E55\u5B66\u70B9\u4E1C\u897F", cat: "\u5927\u4EF6", from: 20, to: 68, cd: 99, once: true, price: 5e3, fx: { INT: 2, SPR: 1 }, log: "\u4F60\u4E70\u4E86\u53F0\u7535\u8111\uFF0C\u665A\u4E0A\u5E38\u5BF9\u7740\u5C4F\u5E55\u5B66\u4E1C\u897F\u3002", rank: () => 4 },
+    { id: "s_bike", name: "\u4E70\u8F86\u81EA\u884C\u8F66", note: "\u51FA\u95E8\u529E\u4E8B\u65B9\u4FBF\u591A\u4E86", cat: "\u5927\u4EF6", from: 12, to: 65, cd: 99, once: true, price: 350, fx: { STR: 1, SPR: 1 }, log: "\u4F60\u4E70\u4E86\u8F86\u81EA\u884C\u8F66\uFF0C\u51FA\u95E8\u529E\u4E8B\u65B9\u4FBF\u591A\u4E86\u3002", rank: () => shopAge() <= 25 ? 5 : 3 },
+    { id: "s_moto", name: "\u4E70\u8F86\u6469\u6258\u8F66", note: "\u4E0A\u4E0B\u73ED\u65B9\u4FBF\uFF0C\u98CE\u4ECE\u8033\u8FB9\u8FC7", cat: "\u5927\u4EF6", from: 18, to: 55, cd: 99, once: true, price: 6e3, fx: { SPR: 2, STR: 1 }, log: "\u4F60\u4E70\u4E86\u8F86\u6469\u6258\u8F66\uFF0C\u4E0A\u4E0B\u73ED\u65B9\u4FBF\u591A\u4E86\u3002", lock: () => shopOwned.has("s_car") ? "\u5DF2\u7ECF\u6709\u8F66\u4E86" : "", rank: () => 3 },
+    { id: "s_car", name: "\u4E70\u8F86\u5C0F\u6C7D\u8F66", note: "\u4E00\u5BB6\u4EBA\u7684\u4E8B\uFF0C\u4ECE\u6B64\u4E0D\u7528\u6324\u8F66", cat: "\u5927\u4EF6", from: 25, to: 68, cd: 99, once: true, price: 55e3, fx: { SPR: 3, CHR: 1 }, log: "\u4F60\u4E70\u4E86\u8F86\u5C0F\u6C7D\u8F66\uFF0C\u4E00\u5BB6\u4EBA\u7684\u4E8B\u4ECE\u6B64\u4E0D\u7528\u6324\u8F66\u3002", rank: () => 3 }
+  ];
   function shopAge() {
     var _a, _b;
     return (_b = (_a = game == null ? void 0 : game.state) == null ? void 0 : _a.props.current.age) != null ? _b : 0;
   }
-  function shopWhy(it) {
-    if (!game || !game.state) return "";
-    const age2 = shopAge(), money = game.state.props.current.money;
-    if (age2 < it.from) return `${it.from} \u5C81\u4EE5\u540E\u518D\u8BF4`;
-    if (age2 > it.to) return "\u8FC7\u4E86\u8FD9\u4E2A\u5E74\u7EAA";
-    if (shopYearUsed === age2) return "\u4ECA\u5E74\u5DF2\u7ECF\u7F6E\u529E\u8FC7\u4E86";
-    const last = shopUsed.get(it.id);
-    if (last !== void 0 && age2 - last < it.cd) return `\u8FD8\u8981\u518D\u7B49 ${it.cd - (age2 - last)} \u5E74`;
-    if (it.cost > money) return `\u94B1\u4E0D\u591F\uFF08\u8981 ${it.cost}\uFF0C\u624B\u5934 ${money}\uFF09`;
-    return "";
+  function shopCurrent() {
+    return game.state.props.current;
+  }
+  function potStart(family) {
+    return family === "\u5BBD\u88D5" ? 4e4 : family === "\u7D27\u5DF4" ? 3e3 : 12e3;
+  }
+  function fmtYuan(n) {
+    const v = Math.max(0, Math.round(n));
+    if (v >= 1e4) {
+      const w = v / 1e4;
+      return "\xA5" + (w >= 100 ? String(Math.round(w)) : w.toFixed(1).replace(/\.0$/, "")) + "\u4E07";
+    }
+    return "\xA5" + v.toLocaleString("en-US");
+  }
+  function fmtExact(n) {
+    return "\xA5" + Math.max(0, Math.round(n)).toLocaleString("en-US");
+  }
+  var MNY_UNIT = 5e3;
+  function syncPot() {
+    if (!game || !game.state) return;
+    const m = game.state.props.current.money;
+    if (m !== mnySeen) {
+      potYuan = Math.max(0, potYuan + (m - mnySeen) * MNY_UNIT);
+      mnySeen = m;
+    }
+  }
+  function yearIncome(age2, p) {
+    if (age2 < 18) return { gross: 0, net: 0 };
+    if (age2 >= 60) {
+      const gross2 = Math.round((2400 + Math.max(0, p.money) * 600) / 100) * 100;
+      return { gross: gross2, net: Math.round(gross2 * 0.6 / 100) * 100 };
+    }
+    const f = choiceCtx.flags;
+    const working = f.working || age2 >= 23;
+    if (!working) return { gross: 0, net: 0 };
+    const edu = f.edu >= 5 ? 12e3 : f.edu >= 4 ? 6e3 : f.edu >= 3 ? 3e3 : f.edu >= 1 ? 1e3 : 0;
+    const gross = Math.round((7200 + Math.max(0, p.money) * 2400 + edu) / 100) * 100;
+    const cost = Math.round((3600 + Math.max(0, p.money) * 700) / 100) * 100;
+    return { gross, net: Math.max(0, gross - cost) };
   }
   var fxText = (fx) => {
     const parts = [];
-    const map = [["INT", "\u667A\u529B"], ["SPR", "\u5E78\u798F"], ["STR", "\u5065\u5EB7"], ["CHR", "\u989C\u503C"], ["MNY", "\u8D22\u5BCC"]];
+    const map = [["SPR", "\u5E78\u798F"], ["STR", "\u5065\u5EB7"], ["INT", "\u667A\u529B"], ["CHR", "\u989C\u503C"]];
     for (const [k, lb] of map) {
       const v = fx[k];
       if (v) parts.push(`${lb}${v > 0 ? "+" : "\u2212"}${Math.abs(v)}`);
     }
     return parts.join(" \xB7 ");
   };
-  function buyShop(it) {
-    var _a, _b, _c, _d, _e;
+  function shopWhy(it) {
+    if (!game || !game.state) return "";
+    const age2 = shopAge();
+    if (it.need && !it.need()) return "\u73B0\u5728\u7528\u4E0D\u4E0A";
+    if (age2 < it.from) return `${it.from} \u5C81\u4EE5\u540E\u518D\u8BF4`;
+    if (age2 > it.to) return "\u8FC7\u4E86\u8FD9\u4E2A\u5E74\u7EAA";
+    if (it.once && shopOwned.has(it.id)) return "\u5DF2\u7ECF\u7F6E\u529E\u8FC7\u4E86";
+    const lk = it.lock ? it.lock() : "";
+    if (lk) return lk;
+    const last = shopUsed.get(it.id);
+    if (last !== void 0 && age2 - last < Math.max(1, it.cd)) {
+      const wait = Math.max(1, it.cd) - (age2 - last);
+      return wait <= 1 ? "\u4ECA\u5E74\u5DF2\u7ECF\u7F6E\u529E\u8FC7\u4E86" : `\u8FD8\u8981\u518D\u7B49 ${wait} \u5E74`;
+    }
+    if (it.opts) {
+      const min = Math.min(...it.opts.map((o) => o.price));
+      if (potYuan < min) return `\u94B1\u4E0D\u591F\uFF08\u6700\u4FBF\u5B9C\u8981 ${fmtYuan(min)}\uFF0C\u7F50\u91CC ${fmtYuan(potYuan)}\uFF09`;
+      return "";
+    }
+    if (it.price > potYuan) return `\u94B1\u4E0D\u591F\uFF08\u8981 ${fmtYuan(it.price)}\uFF0C\u7F50\u91CC ${fmtYuan(potYuan)}\uFF09`;
+    return "";
+  }
+  function shopOptWhy(o) {
+    return potYuan < o.price ? `\u94B1\u4E0D\u591F\uFF08\u7F50\u91CC ${fmtYuan(potYuan)}\uFF09` : "";
+  }
+  function buyShop(it, opt, silent = false) {
+    var _a, _b, _c, _d;
     if (!game || !game.state) return;
-    if (shopWhy(it)) return;
+    const why = opt ? shopOptWhy(opt) : shopWhy(it);
+    if (why) return;
+    const price = opt ? opt.price : it.price;
+    const fx = opt ? opt.fx : it.fx;
+    const log = opt ? opt.log : it.log;
+    potYuan = Math.max(0, potYuan - price);
     const age2 = shopAge();
     game.state = produce(game.state, (draft) => {
-      var _a2, _b2, _c2, _d2, _e2;
+      var _a2, _b2, _c2, _d2;
       const c = draft.props.current;
       const cl = (v) => Math.max(0, Math.min(99, v));
-      c.charm = cl(c.charm + ((_a2 = it.fx.CHR) != null ? _a2 : 0));
-      c.intelligence = cl(c.intelligence + ((_b2 = it.fx.INT) != null ? _b2 : 0));
-      c.strength = cl(c.strength + ((_c2 = it.fx.STR) != null ? _c2 : 0));
-      c.money = cl(c.money + ((_d2 = it.fx.MNY) != null ? _d2 : 0) - it.cost);
-      c.spirit = cl(c.spirit + ((_e2 = it.fx.SPR) != null ? _e2 : 0));
+      c.charm = cl(c.charm + ((_a2 = fx.CHR) != null ? _a2 : 0));
+      c.intelligence = cl(c.intelligence + ((_b2 = fx.INT) != null ? _b2 : 0));
+      c.strength = cl(c.strength + ((_c2 = fx.STR) != null ? _c2 : 0));
+      c.spirit = cl(c.spirit + ((_d2 = fx.SPR) != null ? _d2 : 0));
     });
+    if (it.once) shopOwned.add(it.id);
     shopUsed.set(it.id, age2);
-    shopYearUsed = age2;
-    const d = {
-      CHR: (_a = it.fx.CHR) != null ? _a : 0,
-      INT: (_b = it.fx.INT) != null ? _b : 0,
-      STR: (_c = it.fx.STR) != null ? _c : 0,
-      MNY: ((_d = it.fx.MNY) != null ? _d : 0) - it.cost,
-      SPR: (_e = it.fx.SPR) != null ? _e : 0
-    };
-    appendFeed({ age: age2, text: `\u3010\u82B1\u9500\u3011${it.log}`, d, grade: 0, talents: [] });
+    if (opt == null ? void 0 : opt.dating) shopDating = true;
+    if (opt == null ? void 0 : opt.marry) {
+      shopDating = false;
+      choiceCtx.flags.married = true;
+    }
+    const d = { CHR: (_a = fx.CHR) != null ? _a : 0, INT: (_b = fx.INT) != null ? _b : 0, STR: (_c = fx.STR) != null ? _c : 0, MNY: 0, SPR: (_d = fx.SPR) != null ? _d : 0 };
+    appendFeed({ age: age2, text: `\u3010\u82B1\u9500\u3011${log}\uFF08\u2212${fmtYuan(price)}\uFF09`, d, grade: 0, talents: [] });
     markOlderRows();
     updateAxes(d.SPR, d.STR);
+    if (opt == null ? void 0 : opt.marry) {
+      renderLife(true);
+      renderFam();
+    }
+    if (!silent) {
+      renderShop();
+      vibrate(10);
+    }
+  }
+  function toggleShopAuto(it) {
+    if (shopAuto.has(it.id)) shopAuto.delete(it.id);
+    else shopAuto.add(it.id);
     renderShop();
-    vibrate(10);
+  }
+  function runAutoShop(age2) {
+    let n = 0;
+    for (const it of SHOP_ITEMS) {
+      if (n >= 2) break;
+      if (!it.auto || !shopAuto.has(it.id) || it.opts) continue;
+      if (age2 < it.from || age2 > it.to) continue;
+      if (it.need && !it.need()) continue;
+      if (it.lock && it.lock()) continue;
+      const last = shopUsed.get(it.id);
+      if (last !== void 0 && age2 - last < Math.max(1, it.cd)) continue;
+      if (potYuan < it.price * 3) continue;
+      buyShop(it, void 0, true);
+      n++;
+    }
+  }
+  function shopRow(it) {
+    if (it.opts) {
+      const grp = el("div", "shop-item shop-grp");
+      grp.dataset.shop = it.id;
+      const any = it.opts.some((o) => !shopOptWhy(o));
+      if (!any) grp.classList.add("off");
+      grp.append(el("b", "", it.name), el("small", "", `${it.cat} \xB7 ${it.note}`));
+      const opts = el("div", "shop-opts");
+      for (const o of it.opts) {
+        const ow = shopOptWhy(o);
+        const ob = el("button", "shop-opt" + (ow ? " off" : ""));
+        ob.disabled = !!ow;
+        ob.dataset.shop = it.id;
+        ob.dataset.opt = o.key;
+        ob.append(el("span", "on", o.name), el("em", "", `${fmtYuan(o.price)} \xB7 ${fxText(o.fx)}`));
+        if (ow) ob.append(el("small", "", ow));
+        ob.addEventListener("click", (e) => {
+          e.stopPropagation();
+          buyShop(it, o);
+        });
+        opts.append(ob);
+      }
+      grp.append(opts);
+      const lk = it.lock ? it.lock() : "";
+      if (lk) grp.append(el("span", "shop-why", lk));
+      return grp;
+    }
+    const wrap = el("div", "shop-row");
+    const why = shopWhy(it);
+    const b = el("button", "shop-item" + (why ? " off" : ""));
+    b.disabled = !!why;
+    b.dataset.shop = it.id;
+    b.append(el("b", "", it.name), el("small", "", `${it.cat} \xB7 ${it.note}`));
+    b.append(el("em", "", `${fmtYuan(it.price)} \xB7 ${fxText(it.fx)}`));
+    if (it.once && shopOwned.has(it.id)) b.append(el("span", "shop-owned", "\u2713 \u5DF2\u7F6E\u529E"));
+    if (why) b.append(el("span", "shop-why", why));
+    b.addEventListener("click", () => buyShop(it));
+    wrap.append(b);
+    if (it.auto) {
+      const on = shopAuto.has(it.id);
+      const a = el("button", "shop-auto" + (on ? " on" : ""), on ? "\u21BB \u5DF2\u8BBE" : "\u21BB \u81EA\u52A8");
+      a.dataset.auto = it.id;
+      a.title = "\u8BBE\u4E3A\u6BCF\u5E74\u81EA\u52A8\uFF1A\u7F50\u91CC\u7684\u94B1 \u2265 \u8D39\u7528 3 \u500D\u65F6\u624D\u81EA\u52A8\u7F6E\u529E";
+      a.addEventListener("click", () => toggleShopAuto(it));
+      wrap.append(a);
+    }
+    return wrap;
   }
   function renderShop() {
     const box = $id("pyshop");
     if (!box || !game || !game.state) return;
-    const p = game.state.props.current;
+    syncPot();
+    const age2 = shopAge();
+    const p = shopCurrent();
     box.innerHTML = "";
-    box.append(
-      el("div", "pyc-h", "\u94B1\u600E\u4E48\u82B1"),
-      el("div", "pyc-s", `\u624B\u5934\uFF1A\u8D22\u5BCC ${p.money} \xB7 \u4E00\u5E74\u53EA\u7F6E\u529E\u4E00\u6837\uFF1B\u4E70\u623F\u3001\u7ED3\u5A5A\u3001\u8BFB\u4E66\u8FD9\u4E9B\u5927\u4E8B\u8D70\u5C94\u8DEF\u5361`)
-    );
-    const anyEnabled = SHOP_ITEMS.some((it) => !shopWhy(it));
-    if (!anyEnabled && shopAge() < 16) {
-      const age2 = shopAge();
-      const msg = age2 < 5 ? "\u8FD8\u5C0F\uFF0C\u94B1\u7531\u5BB6\u91CC\u7BA1\u7740\u30025 \u5C81\u4EE5\u540E\uFF0C\u53EF\u4EE5\u7F20\u7740\u5BB6\u91CC\u4E70\u70B9\u5C0F\u4E1C\u897F\u3002" : "\u8FD8\u6CA1\u5230\u4F60\u81EA\u5DF1\u7F6E\u529E\u7684\u5E74\u7EAA\u300216 \u5C81\u4EE5\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u7B2C\u4E00\u4EF6\u80FD\u81EA\u5DF1\u82B1\u94B1\u7684\u4E8B\u3002";
-      box.append(el("div", "shop-empty", msg));
+    box.append(el("div", "pyc-h", "\u82B1\u94B1 \xB7 \u50A8\u84C4\u7F50"));
+    const inc = yearIncome(age2, p);
+    const incTxt = inc.gross > 0 ? ` \xB7 \u5E74\u6536\u5165\u7EA6 ${fmtYuan(inc.gross)}` : age2 >= 18 ? " \xB7 \u8FD9\u4E00\u5E74\u6CA1\u6709\u8FDB\u9879" : " \xB7 \u8FD8\u9760\u5BB6\u91CC\u517B\u7740";
+    const top = el("div", "shop-top");
+    top.id = "shop-top";
+    top.append(el("b", "", `\u50A8\u84C4\u7F50 ${fmtExact(potYuan)}`), el("span", "", incTxt));
+    box.append(top, el("div", "pyc-s", "\u70B9\u4E00\u9879\u5C31\u7F6E\u529E\uFF0C\u94B1\u5F53\u573A\u4ECE\u50A8\u84C4\u7F50\u91CC\u6263\uFF1B\u6539\u7684\u662F\u5E78\u798F\u3001\u5065\u5EB7\u3001\u667A\u529B\u3001\u989C\u503C\uFF0C\u5199\u8FDB\u5E74\u8868\u3002"));
+    if (age2 < 5) {
+      box.append(el("div", "shop-empty", "\u8FD8\u5C0F\uFF0C\u94B1\u7531\u5BB6\u91CC\u7BA1\u7740\u30025 \u5C81\u4EE5\u540E\uFF0C\u53EF\u4EE5\u7F20\u7740\u5BB6\u91CC\u4E70\u70B9\u5C0F\u4E1C\u897F\u3002"));
       return;
     }
-    if (!anyEnabled) {
-      const hint = shopYearUsed === shopAge() ? "\u4ECA\u5E74\u5DF2\u7ECF\u7F6E\u529E\u8FC7\u4E86\uFF0C\u660E\u5E74\u518D\u6765\u3002" : p.money < 1 ? "\u624B\u5934\u7684\u94B1\u4E0D\u591F\uFF0C\u5148\u6512\u7740\uFF1B\u5BBD\u88D5\u4E00\u70B9\u518D\u6765\u3002" : "\u6682\u65F6\u6CA1\u6709\u80FD\u7F6E\u529E\u7684\u4E8B\u3002";
-      box.append(el("div", "shop-empty", hint));
+    const visible = SHOP_ITEMS.filter((it) => {
+      if (it.need && !it.need()) return false;
+      return age2 >= it.from && age2 <= it.to;
+    });
+    const rankOf = (it, i) => {
+      const w = shopWhy(it);
+      const ok = !w;
+      return { it, i, r: it.rank ? it.rank() : 1, ok };
+    };
+    const ranked = visible.map(rankOf).sort((a, b) => Number(b.ok) - Number(a.ok) || b.r - a.r || a.i - b.i);
+    const head = ranked.slice(0, 6).map((x) => x.it);
+    const tail = ranked.slice(6).map((x) => x.it);
+    if (!visible.length) {
+      box.append(el("div", "shop-empty", "\u6682\u4E14\u6CA1\u6709\u80FD\u7528\u4E0A\u7684\u7F6E\u529E\u9879\u3002"));
+      return;
     }
+    box.append(el("div", "shop-lbl", "\u73B0\u5728\u53EF\u4EE5\u505A\u7684\u4E8B"));
     const list = el("div", "shop-list");
-    for (const it of SHOP_ITEMS) {
-      const why = shopWhy(it);
-      const b = el("button", "shop-item" + (why ? " off" : ""));
-      b.disabled = !!why;
-      b.dataset.shop = it.id;
-      b.append(el("b", "", it.name), el("small", "", it.note));
-      b.append(el("em", "", (it.cost > 0 ? `\u82B1 ${it.cost} \u8D22\u5BCC \xB7 ` : "") + fxText(it.fx)));
-      if (why) b.append(el("span", "shop-why", why));
-      b.addEventListener("click", () => buyShop(it));
-      list.append(b);
-    }
+    for (const it of head) list.append(shopRow(it));
     box.append(list);
+    if (tail.length) {
+      const more = el("button", "shop-more", shopMoreOpen ? "\u6536\u8D77" : `\u67E5\u770B\u66F4\u591A\uFF08${tail.length}\uFF09`);
+      more.id = "shop-more";
+      more.addEventListener("click", () => {
+        shopMoreOpen = !shopMoreOpen;
+        renderShop();
+      });
+      box.append(more);
+      if (shopMoreOpen) {
+        const list2 = el("div", "shop-list");
+        list2.id = "shop-rest";
+        for (const it of tail) list2.append(shopRow(it));
+        box.append(list2);
+      }
+    }
   }
   function renderScene() {
     const box = $id("pyscene");
@@ -5910,11 +6121,22 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
   function updateAxes(dSpr, dStr) {
     if (!game || !game.state) return;
     const p = game.state.props.current;
-    for (const [k, v] of [["sthlb", p.strength], ["sthpa", p.spirit], ["stint", p.intelligence], ["stmny", p.money]]) {
+    syncPot();
+    for (const [k, v] of [["sthlb", p.strength], ["sthpa", p.spirit], ["stint", p.intelligence]]) {
       const n = $id(k + "vl");
       if (n) n.textContent = String(v);
       const b = $id(k + "bar");
       if (b) b.style.width = statPct(v) + "%";
+    }
+    {
+      const n = $id("stmnyvl");
+      if (n) {
+        const t = fmtExact(potYuan);
+        n.textContent = t;
+        n.style.fontSize = t.length > 9 ? "11px" : t.length > 7 ? "13px" : "15px";
+      }
+      const b = $id("stmnybar");
+      if (b) b.style.width = Math.max(potYuan > 0 ? 3 : 0, Math.min(100, potYuan / 3e3)) + "%";
     }
     flashStat("sthlb", dStr);
     flashStat("sthpa", dSpr);
@@ -5930,7 +6152,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
   function renderFam() {
     const box = $id("pyfam");
     if (!box || !game || !game.state) return;
-    const p = game.state.props.current;
+    syncPot();
     box.innerHTML = "";
     box.append(el("div", "pyc-h", "\u5F00\u5C40\u7684\u5BB6\u5E95"), el("div", "pyc-s", "\u8FD9\u4E00\u4E16\u7684\u7B2C\u4E00\u5F20\u5E95\u724C"));
     const row = (k, v) => {
@@ -5941,7 +6163,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     row("\u5BB6\u5883", `${origin.family} \xB7 ${origin.place === "\u6F02" ? "\u8DDF\u7740\u7236\u6BCD\u6F02" : origin.place + "\u5BB6\u5EAD"}`);
     row("\u7236\u6BCD\u7684\u53BB\u5411", origin.move);
     row("\u8EAB\u5B50\u9AA8", origin.body);
-    row("\u94B1", String(p.money));
+    row("\u50A8\u84C4\u7F50", fmtExact(potYuan));
     row("\u5B97\u6559", "\u8DDF\u7740\u5BB6\u5EAD");
   }
   var lifeStamp = "";
@@ -6020,7 +6242,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
       s.append(b);
       return s;
     };
-    row.append(mk("\u5E78\u798F", sum2("SPR"), "#fb7185"), mk("\u5065\u5EB7", sum2("STR"), "#2dd4bf"), mk("\u8D22\u5BCC", sum2("MNY"), "#fbbf24"));
+    row.append(mk("\u5E78\u798F", sum2("SPR"), "#fb7185"), mk("\u5065\u5EB7", sum2("STR"), "#2dd4bf"), mk("\u5BB6\u5E95", sum2("MNY"), "#fbbf24"));
     card.append(row);
     card.append(el("div", "dq", rareCount > 0 ? `\u8FD9\u5341\u5E74\u91CC\uFF0C\u6709 ${rareCount} \u4E2A\u5173\u952E\u5C94\u53E3\u3002` : "\u8FD9\u5341\u5E74\uFF0C\u98CE\u5E73\u6D6A\u9759\u3002"));
     box.append(card);
@@ -6058,7 +6280,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     const items = [
       { k: "\u5E78\u798F", v: p.spirit },
       { k: "\u5065\u5EB7", v: p.strength },
-      { k: "\u8D22\u5BCC", v: p.money },
+      { k: "\u5BB6\u5E95", v: p.money },
       { k: "\u667A\u529B", v: p.intelligence },
       { k: "\u989C\u503C", v: p.charm }
     ].sort((a, b) => b.v - a.v);
@@ -6273,7 +6495,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
       pair(cx + 110, "\u5065\u5EB7", p.strength, "#2dd4bf");
       ctx.fillStyle = "#8a93b8";
       ctx.font = F(17);
-      ctx.fillText(`\u667A\u529B ${p.intelligence} \xB7 \u8D22\u5BCC ${p.money} \xB7 \u989C\u503C ${p.charm}`, cx, 540);
+      ctx.fillText(`\u667A\u529B ${p.intelligence} \xB7 \u50A8\u84C4\u7F50 ${fmtYuan(potYuan)} \xB7 \u989C\u503C ${p.charm}`, cx, 540);
     }
     ctx.fillStyle = "#8a93b8";
     ctx.font = F(18);
