@@ -1913,7 +1913,7 @@
     const ar = trigger2("START" /* Start */, state, profile);
     return { state: ar.state, achievements: ar.triggers };
   }
-  function next(state, profile, rng) {
+  function next(state, profile, rng, forcedFirstEvent) {
     let s = produce(state, (draft) => {
       draft.props = propsEffect(state.props, { age: 1 });
     });
@@ -1921,11 +1921,15 @@
     const tr = trigger(s, profile, rng);
     const events = age_default.get(age2).event;
     let event2 = null;
-    for (const level of events) {
-      const filtered = level.filter(([e]) => check2(e, tr.state, profile));
-      if (filtered.length < 1) continue;
-      event2 = pickWeight(filtered, rng);
-      break;
+    if (age2 === 0 && forcedFirstEvent !== void 0 && forcedFirstEvent !== null) {
+      event2 = forcedFirstEvent;
+    } else {
+      for (const level of events) {
+        const filtered = level.filter(([e]) => check2(e, tr.state, profile));
+        if (filtered.length < 1) continue;
+        event2 = pickWeight(filtered, rng);
+        break;
+      }
     }
     if (event2 === null) {
       return {
@@ -2001,6 +2005,8 @@
       });
       /** 本局状态；null 表示未开局 */
       __publicField(this, "state", null);
+      /** 第一年强制指定的出生事件（10001 男 / 10002 女），用一次即清 */
+      __publicField(this, "firstEvent", null);
       /** 本局最终生效天赋（含替换链） */
       __publicField(this, "chosenTalents", []);
       /** 上一局的总结（供结算页） */
@@ -2033,7 +2039,8 @@
       return { talents: r, additionalPoints: additionalPoints(r.talents) };
     }
     /** 开局：allocation 为玩家分配（未分配属性默认给 5 点快乐），返回引擎 StartResult */
-    startRun(allocation = DEFAULT_ALLOCATION) {
+    startRun(allocation = DEFAULT_ALLOCATION, firstEvent = null) {
+      this.firstEvent = firstEvent;
       const r = start(this.profile, allocation, this.chosenTalents);
       this.state = r.state;
       return r;
@@ -2041,7 +2048,9 @@
     /** 推进一岁。end=true 时调用 summary() 结算 */
     nextStep() {
       if (!this.state) throw new Error("nextStep before startRun");
-      const r = next(this.state, this.profile, this.rng);
+      const forced = this.firstEvent;
+      this.firstEvent = null;
+      const r = next(this.state, this.profile, this.rng, forced);
       this.state = r.state;
       return r;
     }
@@ -2068,7 +2077,9 @@
       if (!this.state) this.startRun();
       let guard = 0;
       while (guard++ < 600) {
-        const r = this.absorb(next(this.state, this.profile, this.rng));
+        const forced = this.firstEvent;
+        this.firstEvent = null;
+        const r = this.absorb(next(this.state, this.profile, this.rng, forced));
         if (r.end) break;
       }
       return this.summary();
@@ -3446,6 +3457,7 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
   font-family:"Songti SC","STSong","Noto Serif SC",serif;letter-spacing:2px}
 .b-cert-desc{margin-top:6px;font-size:12px;line-height:1.45;color:#c8cfe8}
 .b-grid{margin-top:6px;padding-top:6px;border-top:1px dashed #2a3560;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}
+.b-grid .b-item:last-child:nth-child(odd){grid-column:1/-1}
 .b-k{font-size:10px;color:#8a93b8}
 .b-v{margin-top:2px;font-size:13px;font-weight:700;color:#e9ecf8}
 .b-mapwrap{margin-top:8px;padding-top:6px;border-top:1px dashed #2a3560;text-align:center}
@@ -3466,10 +3478,13 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
 .tback{background:linear-gradient(160deg,#1a2144,#10142a);border:1px solid #2a3560}
 .tback .sig{font-size:20px;color:#39437a;font-weight:900}
 .tfront{transform:rotateY(180deg);background:#141a30;border:1px solid var(--rc,#3a4470);overflow:hidden}
-.tcard.g0 .tfront{background:linear-gradient(165deg,#2a3350,#161c33);border-color:#9aa4c8;box-shadow:0 0 6px rgba(200,210,240,.22)}
-.tcard.g1 .tfront{background:linear-gradient(165deg,#123a6b,#0e1a34);border-color:#5aa9e6;box-shadow:0 0 12px rgba(90,169,230,.55)}
-.tcard.g2 .tfront{background:linear-gradient(165deg,#3a2470,#150f2c);border-color:#b18cff;box-shadow:0 0 14px rgba(177,140,255,.55)}
-.tcard.g3 .tfront{background:linear-gradient(165deg,#4a360c,#1c1508);border-color:#ffc44d;box-shadow:0 0 18px rgba(255,196,77,.65)}
+.tcard .tfront::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--rc);opacity:.95}
+.tcard.g0 .tfront{background:linear-gradient(165deg,#3c4667,#1a2137);border-color:#c9d0ea;box-shadow:0 0 8px rgba(201,208,234,.35)}
+.tcard.g1 .tfront{background:linear-gradient(165deg,#1c5aa8,#0d1e3d);border-color:#6bb6f0;box-shadow:0 0 14px rgba(90,169,230,.6)}
+.tcard.g2 .tfront{background:linear-gradient(165deg,#5a34a8,#1b1238);border-color:#c4b5fd;box-shadow:0 0 16px rgba(167,139,250,.65)}
+.tcard.g3 .tfront{background:linear-gradient(165deg,#8a6414,#2a1c08);border-color:#ffd166;box-shadow:0 0 20px rgba(255,196,77,.75)}
+/* \u6D45\u8272\u6A21\u5F0F\uFF1A\u5361\u7247\u4E0D\u5403\u6574\u673A\u53CD\u8272\uFF08\u53CD\u4E24\u6B21=\u539F\u8272\uFF09\uFF0C\u4FDD\u7559\u6DF1\u5E95\u4EAE\u8FB9\u7684\u56DB\u6863\u989C\u8272\uFF0C\u767D\u9875\u4E0A\u66F4\u8DF3 */
+body.light .tface{filter:invert(1) hue-rotate(180deg)}
 /* \u5DF2\u9009 \u2260 \u91D1\u8272\u6863\uFF1A\u9009\u4E2D\u7528\u9752\u8272\u63CF\u8FB9 + \u5DE6\u4E0A\u89D2\u300C\u5DF2\u9009 \u2713\u300D\u5C0F\u7B7E\uFF0C\u522B\u548C\u91D1\u5361\u6DF7 */
 .tcard.sel .tfront{outline:2px solid #2dd4bf;outline-offset:1px}
 .tcard.sel .tfront::after{content:"\u5DF2\u9009 \u221A";position:absolute;top:3px;left:3px;padding:0 5px;border-radius:5px;
@@ -3769,7 +3784,7 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
   .b-rollname{font-size:28px;min-height:30px}
   .b-cert-name{font-size:24px}
   .b-cert-body{padding:7px 12px 9px}
-  .b-map{width:80%}
+  .b-map{width:68%}
   .bgo-btn{padding:9px}
 }
 `;
@@ -3802,13 +3817,21 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
     LIF: "\u5BFF\u6570"
   };
   var RARITY = {
-    0: { c: "#6b7394", n: "\u767D", s: 1 },
+    0: { c: "#aab4d4", n: "\u767D", s: 1 },
     1: { c: "#5aa9e6", n: "\u84DD", s: 2 },
     2: { c: "#a78bfa", n: "\u7D2B", s: 3 },
     3: { c: "#f5c04e", n: "\u91D1", s: 4 }
   };
   var BIRTH_YEAR = 1990;
   var yearOf = (age2) => BIRTH_YEAR + age2;
+  function genderOf(seed) {
+    let h = (seed ^ 2654435769) >>> 0;
+    h = Math.imul(h ^ h >>> 15, 2246822519) >>> 0;
+    h ^= h >>> 13;
+    return h & 1 ? "\u7537" : "\u5973";
+  }
+  var birthEvt = 10002;
+  var genderWord = () => birthEvt === 10001 ? "\u7537" : "\u5973";
   var game = null;
   var pool = [];
   var shownPool = [];
@@ -4305,6 +4328,7 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
   var statPct = (v) => Math.max(0, Math.min(100, (v + 10) * 5));
   function startBirth(seed) {
     vibrate(18);
+    birthEvt = genderOf(seed) === "\u7537" ? 10001 : 10002;
     origin = originOf(seed);
     const target = provinceOf(seed);
     const nm = nameOf(seed);
@@ -4346,10 +4370,11 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
     body.append(el("div", "b-cert-label", "\u540D\u5B57"), el("div", "b-cert-name", nm));
     const muni = prov === "\u5317\u4EAC" || prov === "\u4E0A\u6D77" || prov === "\u5929\u6D25";
     const placePhrase = origin.place === "\u6F02" ? "" : muni && origin.place === "\u57CE\u5E02" ? "\u57CE\u91CC" : `\u7684${origin.place}`;
-    body.append(el("div", "b-cert-desc", `1990 \u5E74 ${month} \u6708\uFF0C\u4F60\u51FA\u751F\u5728${prov}${placePhrase}\uFF0C\u4E00\u4E2A${origin.family}\u7684\u5BB6\u5EAD\u3002${origin.line}`));
+    body.append(el("div", "b-cert-desc", `1990 \u5E74 ${month} \u6708\uFF0C\u4F60\u51FA\u751F\u5728${prov}${placePhrase}\uFF0C\u4E00\u4E2A${origin.family}\u7684\u5BB6\u5EAD\uFF0C\u662F\u4E2A${genderWord()}\u5B69\u3002${origin.line}`));
     const grid = el("div", "b-grid");
     const rows = [
       ["\u51FA\u751F\u5730", `${prov} \xB7 ${origin.place === "\u6F02" ? "\u8DDF\u7236\u6BCD\u56DB\u5904\u8D70" : origin.place}`],
+      ["\u6027\u522B", genderWord()],
       ["\u5BB6\u5EAD", origin.family],
       ["\u51FA\u8DEF", origin.move],
       ["\u8EAB\u5B50\u9AA8", origin.body],
@@ -4443,6 +4468,7 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
     const s = seed !== void 0 ? seed : Math.random() * 2147483647 | 0;
     game = newGame(s);
     currentSeed = s;
+    birthEvt = genderOf(s) === "\u7537" ? 10001 : 10002;
     origin = originOf(s);
     originRevealed = false;
     const tlOrg = $id("tlorigin");
@@ -4754,7 +4780,7 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
     const g = newGame(seed);
     g.drawTalentPool();
     const pts = g.chooseTalents(pickedIds).additionalPoints.points;
-    g.startRun({ ...alloc, spirit: pts });
+    g.startRun({ ...alloc, spirit: pts }, birthEvt);
     const ctx = { age: 0, flags: createFlags(), last: /* @__PURE__ */ new Map(), counts: /* @__PURE__ */ new Map(), streak: 0, tieSeed: seed >>> 0 };
     let n = 0;
     while (g.state && g.state.life >= 1 && n++ < 400) {
@@ -4797,7 +4823,7 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
       result = game.chooseTalents(pickedIds);
       extraPoints = result.additionalPoints.points;
     }
-    game.startRun({ ...baseAlloc, spirit: extraPoints });
+    game.startRun({ ...baseAlloc, spirit: extraPoints }, birthEvt);
     if (decadeTimer !== null) {
       clearTimeout(decadeTimer);
       decadeTimer = null;
