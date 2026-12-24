@@ -2237,9 +2237,9 @@
       title: "\u7B2C\u4E00\u4E2A\u6708\u5DE5\u8D44\u5230\u8D26",
       body: "\u6263\u5B8C\u4E94\u9669\u4E00\u91D1\uFF0C\u6570\u5B57\u6BD4\u60F3\u8C61\u4E2D\u5C11\u3002\u8FD9\u4E2A\u6708\u600E\u4E48\u5206\uFF0C\u5F80\u540E\u51E0\u4E2A\u6708\u5927\u6982\u90FD\u7167\u8FD9\u4E2A\u6765\u3002",
       options: [
-        { key: "save", label: "\u51E0\u4E4E\u5168\u5B58\u8D77\u6765", cost: "\u8D22\u5BCC+2 \xB7 \u5E78\u798F\u22121 \xB7 \u540C\u4E8B\u805A\u9910\u4F60\u53BB\u4E86\u4E24\u6B21\u5C31\u4E0D\u53BB\u4E86", fx: { MNY: 2, SPR: -1 }, log: "\u4F60\u628A\u5DE5\u8D44\u51E0\u4E4E\u5168\u5B58\u4E86\u8D77\u6765\u3002" },
-        { key: "spend", label: "\u5148\u7ED9\u81EA\u5DF1\u4E70\u70B9\u4E1C\u897F", cost: "\u5E78\u798F+2 \xB7 \u8D22\u5BCC\u22121 \xB7 \u90A3\u4EF6\u5916\u5957\u7A7F\u4E86\u4E94\u5E74", fx: { SPR: 2, MNY: -1 }, log: "\u4F60\u7ED9\u81EA\u5DF1\u4E70\u4E86\u4EF6\u5916\u5957\uFF0C\u7A7F\u4E86\u4E94\u5E74\u3002" },
-        { key: "family", label: "\u7ED9\u5BB6\u91CC\u5BC4\u4E00\u534A", cost: "\u5E78\u798F+3 \xB7 \u8D22\u5BCC\u22122 \xB7 \u6BCD\u4EB2\u5728\u7535\u8BDD\u91CC\u8BF4\u4E86\u5F88\u4E45", fx: { SPR: 3, MNY: -2 }, log: "\u4F60\u7ED9\u5BB6\u91CC\u5BC4\u4E86\u4E00\u534A\u5DE5\u8D44\u3002" }
+        { key: "save", label: "\u51E0\u4E4E\u5168\u5B58\u8D77\u6765", cost: "\u8D22\u5BCC+2 \xB7 \u5E78\u798F\u22121 \xB7 \u540C\u4E8B\u805A\u9910\u4F60\u53BB\u4E86\u4E24\u6B21\u5C31\u4E0D\u53BB\u4E86", fx: { MNY: 2, SPR: -1 }, flags: { working: true }, log: "\u4F60\u628A\u5DE5\u8D44\u51E0\u4E4E\u5168\u5B58\u4E86\u8D77\u6765\u3002" },
+        { key: "spend", label: "\u5148\u7ED9\u81EA\u5DF1\u4E70\u70B9\u4E1C\u897F", cost: "\u5E78\u798F+2 \xB7 \u8D22\u5BCC\u22121 \xB7 \u90A3\u4EF6\u5916\u5957\u7A7F\u4E86\u4E94\u5E74", fx: { SPR: 2, MNY: -1 }, flags: { working: true }, log: "\u4F60\u7ED9\u81EA\u5DF1\u4E70\u4E86\u4EF6\u5916\u5957\uFF0C\u7A7F\u4E86\u4E94\u5E74\u3002" },
+        { key: "family", label: "\u7ED9\u5BB6\u91CC\u5BC4\u4E00\u534A", cost: "\u5E78\u798F+3 \xB7 \u8D22\u5BCC\u22122 \xB7 \u6BCD\u4EB2\u5728\u7535\u8BDD\u91CC\u8BF4\u4E86\u5F88\u4E45", fx: { SPR: 3, MNY: -2 }, flags: { working: true }, log: "\u4F60\u7ED9\u5BB6\u91CC\u5BC4\u4E86\u4E00\u534A\u5DE5\u8D44\u3002" }
       ]
     },
     {
@@ -3597,7 +3597,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
 .shop-auto.on{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.55);color:#5eead4}
 .shop-more{margin-top:8px;width:100%;padding:8px;border-radius:10px;border:1px dashed #2a3560;background:transparent;color:#9aa4c8;font-size:11.5px;cursor:pointer}
 .shop-empty{margin-top:10px;padding:14px 12px;border:1px dashed #2a3560;border-radius:12px;font-size:12.5px;color:#9aa4c8;text-align:center;line-height:1.7}
-.shop-toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:140;pointer-events:none;padding:9px 16px;border-radius:999px;background:rgba(12,17,34,.96);border:1px solid rgba(255,200,107,.65);color:#ffc86b;font-size:12.5px;font-weight:800;letter-spacing:.3px;box-shadow:0 10px 28px rgba(0,0,0,.5);white-space:nowrap}
+.shop-toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:140;pointer-events:none;padding:9px 16px;border-radius:999px;background:rgba(12,17,34,.96);border:1px solid rgba(255,200,107,.65);color:#ffc86b;font-size:12.5px;font-weight:800;letter-spacing:.3px;box-shadow:0 10px 28px rgba(0,0,0,.5);white-space:nowrap}
 .py-card{margin:11px 0 0;padding:11px 13px 12px;border-radius:14px;background:rgba(20,26,48,.6);border:1px solid #1f2745}
 .py-map{padding:9px 12px 10px;margin-top:10px}
 .py-map .pyc-h{font-size:11.5px;color:#8a93b8;font-weight:700;letter-spacing:.5px}
@@ -5186,20 +5186,21 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
       MNY: after.money - before.money,
       SPR: after.spirit - before.spirit
     };
-    const inc = yearIncome(r.age, after);
-    if (inc.net) potYuan = Math.max(0, potYuan + inc.net);
     const text = yearText(r);
+    syncFlagsFromText(text);
+    const deathFired = r.events.some((id) => {
+      var _a, _b, _c;
+      return ((_c = (_b = (_a = event_default.get(id)) == null ? void 0 : _a.effect) == null ? void 0 : _b.LIF) != null ? _c : 0) < 0;
+    });
+    const willDie = r.end || deathFired;
+    const inc = willDie ? { gross: 0, net: 0 } : yearIncome(r.age);
+    if (inc.net) potYuan = Math.max(0, potYuan + inc.net);
     let grade = 0;
     for (const id of r.events) {
       const ev = event_default.get(id);
       if (ev) grade = Math.max(grade, ev.grade);
     }
-    const deathFired = r.events.some((id) => {
-      var _a, _b, _c;
-      return ((_c = (_b = (_a = event_default.get(id)) == null ? void 0 : _a.effect) == null ? void 0 : _b.LIF) != null ? _c : 0) < 0;
-    });
     const talNames = r.talents.map(talentName).filter(Boolean);
-    syncFlagsFromText(text);
     const ag = $id("pyage");
     ag.innerHTML = "";
     ag.append(el("b", "mono", String(r.age)), "\u5C81", el("span", "yr", `${yearOf(r.age)} \u5E74`));
@@ -5218,13 +5219,12 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     }
     markOlderRows();
     renderLife();
-    runAutoShop(r.age);
+    if (!willDie) runAutoShop(r.age);
     renderShop();
     renderMap();
     if (r.age > 0 && r.age % 10 !== 0) armAutoNext();
     updateAxes(d.SPR, d.STR);
     if (grade >= 2) floatText(grade === 3 ? "\u2605 \u7F55\u89C1\u9645\u9047" : "\u25C6 \u5173\u952E\u5C94\u53E3");
-    const willDie = r.end || deathFired;
     if (!willDie) {
       const amb = nextAmbientLine(r.age);
       if (amb) pendingRows.push({ age: r.age, text: amb, d: { CHR: 0, INT: 0, STR: 0, MNY: 0, SPR: 0 }, grade: 0, talents: [] });
@@ -5295,14 +5295,14 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
   function syncFlagsFromText(text, f = choiceCtx.flags) {
     if (!text) return;
     if (/(入职|上班|参加工作|找到了工作|被录用|进厂|升职|当上了|开了个店|开了家店)/.test(text)) f.working = true;
-    if (/(失业|被裁|下岗|被辞退|被开除|辞职|公司倒闭|厂子倒闭|干不下去了)/.test(text)) f.working = false;
+    if (/(失业|被裁|下岗|被辞退|被开除|辞职|公司倒闭|厂子倒闭|干不下去了|退休|退了休|退了下来|领退休金|养老金)/.test(text)) f.working = false;
     if (f.edu < 1 && /(考上.{0,4}高中|升入高中|重点高中|读高中)/.test(text)) f.edu = 1;
     if (f.edu < 3 && /(考上.{0,4}专科|读大专|职业学院)/.test(text)) f.edu = 3;
     if (f.edu < 4 && /(考上.{0,4}大学|大学录取|读本科|本科毕业)/.test(text)) f.edu = 4;
     if (!f.married && /(结婚|婚礼|领了证|成家)/.test(text)) f.married = true;
     if (/(离婚|离了婚)/.test(text)) f.married = false;
     if (/(爱人去世|老伴去世|丧偶|走了.{0,6}剩下你一个)/.test(text)) f.married = false;
-    if (!f.child && /(生了|有了孩子|儿子出生|女儿出生|当上了爸爸|当上了妈妈|怀上了)/.test(text)) f.child = true;
+    if (!f.child && /(生了孩子|生了个|生了一[个]?[儿女]|生了[儿女]|生了娃|孩子出生|儿子出生|女儿出生|当上了爸爸|当上了妈妈|当了爸爸|当了妈妈|有了孩子|怀上了|怀孕了)/.test(text)) f.child = true;
     if (!f.child && /(你的孩子|你儿子|你女儿|孩子都上|孩子经常|孩子考上|你有孙子|你有孙女|你有外孙)/.test(text)) f.child = true;
     if (f.house === "none" && /(买了房|买下了.{0,6}房|付了首付|还房贷|搬进新家)/.test(text)) f.house = "own";
     if (f.house === "none" && /(租了|租房|房租)/.test(text)) f.house = "rent";
@@ -5893,17 +5893,16 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
   function fmtExact(n) {
     return "\xA5" + Math.max(0, Math.round(n)).toLocaleString("en-US");
   }
-  function yearIncome(age2, p) {
+  function yearIncome(age2) {
     if (age2 < 18) return { gross: 0, net: 0 };
+    const f = choiceCtx.flags;
     if (age2 >= 60) {
-      const gross2 = Math.round((2400 + Math.max(0, p.money) * 600) / 100) * 100;
+      const gross2 = Math.round((9e3 + Math.min(30, Math.max(0, age2 - 60)) * 120) / 100) * 100;
       return { gross: gross2, net: Math.round(gross2 * 0.3 / 100) * 100 };
     }
-    const f = choiceCtx.flags;
-    const working = f.working || age2 >= 23;
-    if (!working) return { gross: 0, net: 0 };
-    const edu = f.edu >= 5 ? 12e3 : f.edu >= 4 ? 6e3 : f.edu >= 3 ? 3e3 : f.edu >= 1 ? 1e3 : 0;
-    const gross = Math.round((7200 + Math.max(0, p.money) * 2400 + edu) / 100) * 100;
+    if (!f.working) return { gross: 0, net: 0 };
+    const eduB = f.edu >= 5 ? 9e3 : f.edu >= 4 ? 5e3 : f.edu >= 3 ? 3e3 : f.edu >= 1 ? 1e3 : 0;
+    const gross = Math.round((16e3 + eduB + Math.min(35, age2 - 18) * 500) / 100) * 100;
     return { gross, net: Math.max(0, Math.round(gross * 0.12 / 100) * 100) };
   }
   var fxText = (fx) => {
@@ -5931,14 +5930,14 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     }
     if (it.opts) {
       const min = Math.min(...it.opts.map((o) => o.price));
-      if (potYuan < min) return `\u94B1\u4E0D\u591F\uFF08\u6700\u4FBF\u5B9C\u8981 ${fmtYuan(min)}\uFF0C\u7F50\u91CC ${fmtYuan(potYuan)}\uFF09`;
+      if (potYuan < min) return `\u94B1\u4E0D\u591F\uFF08\u6700\u4FBF\u5B9C\u8981 ${fmtYuan(min)}\uFF0C\u7F50\u91CC ${fmtExact(potYuan)}\uFF09`;
       return "";
     }
-    if (it.price > potYuan) return `\u94B1\u4E0D\u591F\uFF08\u8981 ${fmtYuan(it.price)}\uFF0C\u7F50\u91CC ${fmtYuan(potYuan)}\uFF09`;
+    if (it.price > potYuan) return `\u94B1\u4E0D\u591F\uFF08\u8981 ${fmtYuan(it.price)}\uFF0C\u7F50\u91CC ${fmtExact(potYuan)}\uFF09`;
     return "";
   }
   function shopOptWhy(o) {
-    return potYuan < o.price ? `\u94B1\u4E0D\u591F\uFF08\u7F50\u91CC ${fmtYuan(potYuan)}\uFF09` : "";
+    return potYuan < o.price ? `\u94B1\u4E0D\u591F\uFF08\u7F50\u91CC ${fmtExact(potYuan)}\uFF09` : "";
   }
   var shopToastEl = null;
   function shopToast(txt) {
@@ -6007,7 +6006,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
       if (it.need && !it.need()) continue;
       if (it.lock && it.lock()) continue;
       const last = shopUsed.get(it.id);
-      if (last !== void 0 && age2 - last < Math.max(1, it.cd)) continue;
+      if (last !== void 0 && age2 - last < Math.max(3, it.cd)) continue;
       if (potYuan < it.price * 3) continue;
       buyShop(it, void 0, true);
       n++;
@@ -6055,7 +6054,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
       const on = shopAuto.has(it.id);
       const a = el("button", "shop-auto" + (on ? " on" : ""), on ? "\u21BB \u5DF2\u8BBE" : "\u21BB \u81EA\u52A8");
       a.dataset.auto = it.id;
-      a.title = "\u8BBE\u4E3A\u6BCF\u5E74\u81EA\u52A8\uFF1A\u7F50\u91CC\u7684\u94B1 \u2265 \u8D39\u7528 3 \u500D\u65F6\u624D\u81EA\u52A8\u7F6E\u529E";
+      a.title = "\u8BBE\u4E3A\u81EA\u52A8\uFF1A\u7F50\u91CC\u7684\u94B1 \u2265 \u8D39\u7528 3 \u500D\u65F6\u624D\u81EA\u52A8\u7F6E\u529E\uFF0C\u5927\u7EA6\u4E09\u5E74\u529E\u4E00\u6B21";
       a.addEventListener("click", () => toggleShopAuto(it));
       wrap.append(a);
     }
@@ -6068,7 +6067,7 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     const p = shopCurrent();
     box.innerHTML = "";
     box.append(el("div", "pyc-h", "\u82B1\u94B1 \xB7 \u50A8\u84C4\u7F50"));
-    const inc = yearIncome(age2, p);
+    const inc = yearIncome(age2);
     const incTxt = inc.gross > 0 ? ` \xB7 \u5E74\u6536\u5165\u7EA6 ${fmtYuan(inc.gross)}` : age2 >= 18 ? " \xB7 \u8FD9\u4E00\u5E74\u6CA1\u6709\u8FDB\u9879" : " \xB7 \u8FD8\u9760\u5BB6\u91CC\u517B\u7740";
     const top = el("div", "shop-top");
     top.id = "shop-top";
@@ -6080,6 +6079,10 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     }
     if (age2 < 18) {
       box.append(el("div", "shop-empty", "\u8FD8\u6CA1\u4E0A\u5DE5\uFF0C\u50A8\u84C4\u7F50\u662F\u7A7A\u7684\uFF0C\u94B1\u7531\u5BB6\u91CC\u7BA1\u7740\u300218 \u5C81\u4EE5\u540E\uFF0C\u81EA\u5DF1\u6323\u94B1\u81EA\u5DF1\u82B1\u3002"));
+      return;
+    }
+    if (inc.gross === 0 && potYuan <= 0) {
+      box.append(el("div", "shop-empty", "\u8FD8\u6CA1\u4E0A\u5DE5\uFF0C\u4E5F\u8FD8\u6CA1\u8FDB\u9879\u2014\u2014\u7B49\u81EA\u5DF1\u6323\u4E86\u94B1\uFF0C\u518D\u56DE\u6765\u7F6E\u529E\u3002"));
       return;
     }
     const visible = SHOP_ITEMS.filter((it) => {
@@ -6384,7 +6387,9 @@ body.light .tface{filter:invert(1) hue-rotate(180deg)}
     $id("stwhy").textContent = whyLine();
     const seedLb = $id("stseed");
     seedLb.innerHTML = "";
-    seedLb.append("\u672C\u5C40\u79CD\u5B50 ", el("b", "mono", String(currentSeed)), " \xB7 \u540C\u4E00\u4E2A\u79CD\u5B50\u80FD\u590D\u73B0\u8FD9\u4E00\u751F");
+    seedLb.append("\u672C\u5C40\u79CD\u5B50 ", el("b", "mono", String(currentSeed)));
+    if (URL_SEED !== null && URL_SEED !== currentSeed) seedLb.append(`\uFF08\u8F93\u5165\u7684\u79CD\u5B50 ${URL_SEED} \u6CA1\u6D3B\u5230\u6210\u5E74\uFF0C\u5DF2\u81EA\u52A8\u6362\u5230\u8FD9\u4E00\u6761\uFF09`);
+    seedLb.append(" \xB7 \u540C\u4E00\u4E2A\u79CD\u5B50\u80FD\u590D\u73B0\u8FD9\u4E00\u751F");
     renderGoals(age2, s.summary, firstLife);
     if (TEST_MODE) renderTestReport();
     $btn("btn-revive").disabled = usedRevive;
