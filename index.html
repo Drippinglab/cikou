@@ -3455,8 +3455,8 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
 /* ---- \u62BD\u5929\u8D4B ---- */
 #talent{padding:20px 16px 16px;justify-content:space-between}
 .tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.tl-title{flex:none;white-space:nowrap;font-size:17px;font-weight:800;letter-spacing:3px}
-.tl-hint{font-size:10.5px;color:#8a93b8;text-align:right;line-height:1.5}
+.tl-title{flex:none;white-space:nowrap;font-size:19px;font-weight:800;letter-spacing:2px}
+.tl-hint{font-size:12px;color:#8a93b8;text-align:right;line-height:1.4}
 .tl-grid{flex:none;margin-top:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:9px 8px;align-content:start}
 .tcard{position:relative;aspect-ratio:3/5.4;perspective:600px;cursor:pointer}
 .tcard .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
@@ -3474,27 +3474,27 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
 .tcard.sel .tfront{outline:2px solid #2dd4bf;outline-offset:1px}
 .tcard.sel .tfront::after{content:"\u5DF2\u9009 \u221A";position:absolute;top:3px;left:3px;padding:0 5px;border-radius:5px;
   background:#2dd4bf;color:#06231f;font-size:8px;font-weight:900;line-height:1.7;z-index:2}
-.tname{font-size:11px;font-weight:700;line-height:1.2}
+.tname{font-size:13px;font-weight:700;line-height:1.22}
 /* \u7A00\u6709\u5EA6\u4E0D\u518D\u53EA\u6709\u4E24\u4E2A\u5B57\uFF1A\u5F69\u8272\u80F6\u56CA + \u661F\u6570\uFF08\u767D\u2605/\u84DD\u2605\u2605/\u7D2B\u2605\u2605\u2605/\u91D1\u2605\u2605\u2605\u2605\uFF09\uFF0C\u4E00\u773C\u5206\u6863 */
 .tgrade{margin-top:3px;display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;
-  font-size:8px;font-weight:800;letter-spacing:0;color:var(--rc,#8a93b8);
+  font-size:10px;font-weight:800;letter-spacing:0;color:var(--rc,#8a93b8);
   background:var(--rb,rgba(107,115,148,.14));border:1px solid var(--rc,#3a4470);line-height:1.5}
-.tgrade .st{font-size:6.5px;letter-spacing:-.4px}
+.tgrade .st{font-size:8px;letter-spacing:-.3px}
 /* \u6548\u679C\u8BF4\u660E\uFF1A\u539F\u6765 display:none\uFF0C\u73A9\u5BB6\u62BD\u5B8C 10 \u5F20\u770B\u4E0D\u5230\u4EFB\u4F55\u6570\u503C\uFF0C\u53EA\u80FD\u778E\u9009\uFF08\u7559\u4EBA\u6D4B\u8BD5 3/4 \u8F6E\u70B9\u540D\uFF09 */
-.tdesc{margin-top:3px;font-size:8.2px;line-height:1.24;color:#9aa4c8;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tdesc{margin-top:3px;font-size:10.2px;line-height:1.28;color:#9aa4c8;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* \u300C\u9AD8\u98CE\u9669\u300D\u89D2\u6807\u5360\u4F4F\u9876\u90E8\u4E00\u6761\uFF0C\u5361\u9762\u5185\u5BB9\u6574\u4F53\u4E0B\u79FB\uFF0C\u907F\u514D\u538B\u4F4F\u540D\u5B57/\u7A00\u6709\u5EA6 */
 .tcard.risky .tfront{padding-top:15px}
 .tmark{position:absolute;top:2px;right:2px;padding:0 3px;border-radius:4px;font-size:7.5px;font-weight:800;
   color:#ff9d9d;background:rgba(255,90,90,.16);border:1px solid rgba(255,90,90,.45);line-height:1.5}
 .tl-chosen{margin-top:10px;min-height:44px;padding:8px 10px;border:1px dashed #2a3560;border-radius:12px;
-  font-size:12px;font-weight:700;color:#ffcf8a;line-height:1.7;letter-spacing:.3px}
+  font-size:14px;font-weight:700;color:#ffcf8a;line-height:1.6;letter-spacing:.2px}
 .tl-chosen b{color:#ffb454}
-.tl-origin{margin-top:8px;padding:0 4px;font-size:11px;line-height:1.7;color:#8a93b8;text-align:center}
+.tl-origin{margin-top:8px;padding:0 4px;font-size:13px;line-height:1.65;color:#8a93b8;text-align:center}
 .tl-origin b{color:#ffb454;font-weight:700}
 /* \u8D77\u70B9\u63ED\u6653\uFF1A\u4ECE\u4E00\u884C\u7070\u5B57\u53D8\u6210\u4E00\u5F20\u5361\u2014\u2014"\u51FA\u751F"\u90A3\u4E00\u523B\u547D\u8FD0\u624D\u644A\u724C */
 .tl-origin.revealed{margin-top:8px;padding:10px 12px;border:1px solid #3a4470;border-radius:12px;
-  background:rgba(20,26,48,.85);text-align:left;color:#c8cfe8;font-size:11.5px;line-height:1.8;
+  background:rgba(20,26,48,.85);text-align:left;color:#c8cfe8;font-size:13.5px;line-height:1.7;
   animation:orgIn .45s ease-out}
 .tl-origin-note{color:#5b6590}
 @keyframes orgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -3503,17 +3503,17 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
   background:linear-gradient(135deg,#ffc86b,#ff9d54);box-shadow:0 8px 24px rgba(255,157,84,.26);flex:none}
 .bgo-btn:active{transform:scale(.97)}
 .tl-btn{margin-top:10px;width:100%;padding:15px;border:none;border-radius:14px;cursor:pointer;
-  font-size:16px;font-weight:800;letter-spacing:4px;color:#141a30;
+  font-size:18px;font-weight:800;letter-spacing:4px;color:#141a30;
   background:linear-gradient(135deg,#ffc86b,#ff9d54)}
 .tl-btn:disabled{background:#1a2144;color:#4d5680;box-shadow:none;cursor:not-allowed}
 .tl-reroll{margin-top:8px;width:100%;padding:11px;border:1px solid #2b3563;border-radius:14px;cursor:pointer;
-  font-size:13px;font-weight:700;letter-spacing:2px;color:#9aa4cc;background:transparent}
+  font-size:15px;font-weight:700;letter-spacing:2px;color:#9aa4cc;background:transparent}
 .tl-reroll:disabled{color:#4d5680;border-color:#1a2144;cursor:not-allowed}
 .tl-picked{display:flex;flex-wrap:wrap;gap:6px}
-.tl-warn{margin-bottom:6px;padding:5px 9px;border-radius:8px;font-size:11px;line-height:1.35;
+.tl-warn{margin-bottom:6px;padding:5px 9px;border-radius:8px;font-size:13px;line-height:1.35;
   color:#ffb454;background:rgba(255,180,84,.10);border:1px solid rgba(255,180,84,.28)}
-.pchip{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--rc,#3a4470);color:var(--rc,#c9d0ea)}
-.pchip .pdesc{margin-left:5px;font-weight:400;font-size:10px;color:#8a93b8}
+.pchip{padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--rc,#3a4470);color:var(--rc,#c9d0ea)}
+.pchip .pdesc{margin-left:5px;font-weight:400;font-size:12px;color:#8a93b8}
 
 /* ---- \u64AD\u653E ---- */
 #play{padding:16px 16px 12px;overflow-y:auto;scrollbar-width:none}
@@ -4122,7 +4122,7 @@ body.light #phone{filter:invert(1) hue-rotate(180deg)}
     const tl = el("div", "screen");
     tl.id = "talent";
     const head = el("div", "tl-head");
-    head.append(el("div", "tl-title", "\u5929\u8D4B\u62BD\u5C49 \xB7 \u5341\u8FDE"), el("div", "tl-hint", "\u6700\u591A\u9009 3 \u4E2A \xB7 \u989C\u8272\uFF1A\u767D\u2192\u84DD\u2192\u7D2B\u2192\u91D1"));
+    head.append(el("div", "tl-title", "\u5929\u8D4B\u62BD\u5C49 \xB7 \u5341\u8FDE"), el("div", "tl-hint", "\u6700\u591A\u9009 3 \u4E2A \xB7 \u767D\u2192\u84DD\u2192\u7D2B\u2192\u91D1"));
     const grid = el("div", "tl-grid");
     grid.id = "tlgrid";
     const chosen = el("div", "tl-chosen");
