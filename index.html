@@ -3400,6 +3400,11 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .bl-roll{margin-top:4px;font-size:11.5px;color:#c8cfe8;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bl-roll.in{animation:blIn .45s ease-out}
 @keyframes blIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.theme-btn{padding:2px 8px;border-radius:999px;border:1px solid #2a3560;background:rgba(20,26,48,.7);color:#c9d0ea;
+  font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+/* \u6D45\u8272\u6A21\u5F0F\uFF1A\u6574\u673A\u53D6\u53CD+\u8F6C\u8272\u76F8\uFF08\u4FDD\u8272\u76F8\u3001\u6DF1\u5E95\u53D8\u6D45\u5E95\uFF09\uFF0C\u4E00\u5904\u5F00\u5173\u7167\u987E\u5168\u5C4F */
+body.light{background:#dfe6f5}
+body.light #phone{filter:invert(1) hue-rotate(180deg)}
 .boot-prob{margin-top:0;width:100%;max-width:320px;padding:9px 12px;border:1px solid #232b4a;border-radius:14px;
   background:rgba(20,26,48,.6);text-align:left}
 .bp-title{font-size:11px;color:#8a93b8;letter-spacing:2px;margin-bottom:4px}
@@ -3424,9 +3429,9 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
 }
 
 /* ---- \u51FA\u751F\u843D\u5B9A\uFF08\u501F\u9274 80\u4EBF\u5206\u4E4B1\uFF1A\u70B9\u51FA\u751F \u2192 \u6EDA\u57CE\u5E02 \u2192 \u51FA\u751F\u767B\u8BB0\u5361\uFF09 ---- */
-#birth{align-items:center;justify-content:flex-start;text-align:center;overflow-y:auto;scrollbar-width:none;padding-top:8px}
+#birth{align-items:center;justify-content:center;text-align:center;overflow-y:auto;scrollbar-width:none;padding-top:8px}
 #birth::-webkit-scrollbar{display:none}
-.b-eyebrow{margin-top:auto;font-size:12px;letter-spacing:6px;color:#8a93b8}
+.b-eyebrow{margin-top:0;font-size:12px;letter-spacing:6px;color:#8a93b8}
 .b-rollname{margin-top:4px;min-height:34px;font-size:32px;font-weight:900;color:#e9ecf8;letter-spacing:6px}
 .b-rollsub{margin-top:2px;font-size:12px;color:#ffb454;min-height:10px}
 .b-cert{margin-top:10px;width:100%;border:1px solid #2a3560;border-radius:16px;overflow:hidden;flex:none;
@@ -3461,11 +3466,14 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tback{background:linear-gradient(160deg,#1a2144,#10142a);border:1px solid #2a3560}
 .tback .sig{font-size:20px;color:#39437a;font-weight:900}
 .tfront{transform:rotateY(180deg);background:#141a30;border:1px solid var(--rc,#3a4470);overflow:hidden}
-.tcard.g0 .tfront{background:linear-gradient(165deg,#1c2444,#12172c);border-color:#4a5480}
-.tcard.g1 .tfront{background:linear-gradient(165deg,#12305c,#111a32);border-color:#5aa9e6;box-shadow:0 0 10px rgba(90,169,230,.4)}
-.tcard.g2 .tfront{background:linear-gradient(165deg,#2c1b57,#14112a);border-color:#a78bfa;box-shadow:0 0 12px rgba(167,139,250,.5)}
-.tcard.g3 .tfront{background:linear-gradient(165deg,#3d2d0c,#1a1408);border-color:#f5c04e;box-shadow:0 0 16px rgba(245,192,78,.6)}
-.tcard.sel .tfront{outline:2px solid #ffb454;outline-offset:1px}
+.tcard.g0 .tfront{background:linear-gradient(165deg,#2a3350,#161c33);border-color:#9aa4c8;box-shadow:0 0 6px rgba(200,210,240,.22)}
+.tcard.g1 .tfront{background:linear-gradient(165deg,#123a6b,#0e1a34);border-color:#5aa9e6;box-shadow:0 0 12px rgba(90,169,230,.55)}
+.tcard.g2 .tfront{background:linear-gradient(165deg,#3a2470,#150f2c);border-color:#b18cff;box-shadow:0 0 14px rgba(177,140,255,.55)}
+.tcard.g3 .tfront{background:linear-gradient(165deg,#4a360c,#1c1508);border-color:#ffc44d;box-shadow:0 0 18px rgba(255,196,77,.65)}
+/* \u5DF2\u9009 \u2260 \u91D1\u8272\u6863\uFF1A\u9009\u4E2D\u7528\u9752\u8272\u63CF\u8FB9 + \u5DE6\u4E0A\u89D2\u300C\u5DF2\u9009 \u2713\u300D\u5C0F\u7B7E\uFF0C\u522B\u548C\u91D1\u5361\u6DF7 */
+.tcard.sel .tfront{outline:2px solid #2dd4bf;outline-offset:1px}
+.tcard.sel .tfront::after{content:"\u5DF2\u9009 \u221A";position:absolute;top:3px;left:3px;padding:0 5px;border-radius:5px;
+  background:#2dd4bf;color:#06231f;font-size:8px;font-weight:900;line-height:1.7;z-index:2}
 .tname{font-size:11px;font-weight:700;line-height:1.2}
 /* \u7A00\u6709\u5EA6\u4E0D\u518D\u53EA\u6709\u4E24\u4E2A\u5B57\uFF1A\u5F69\u8272\u80F6\u56CA + \u661F\u6570\uFF08\u767D\u2605/\u84DD\u2605\u2605/\u7D2B\u2605\u2605\u2605/\u91D1\u2605\u2605\u2605\u2605\uFF09\uFF0C\u4E00\u773C\u5206\u6863 */
 .tgrade{margin-top:3px;display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;
@@ -3490,7 +3498,7 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
   animation:orgIn .45s ease-out}
 .tl-origin-note{color:#5b6590}
 @keyframes orgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.bgo-btn{margin-top:8px;margin-bottom:auto;width:100%;padding:10px;border:none;border-radius:14px;cursor:pointer;
+.bgo-btn{margin-top:8px;margin-bottom:0;width:100%;padding:10px;border:none;border-radius:14px;cursor:pointer;
   font-size:17px;font-weight:800;letter-spacing:2px;color:#141a30;
   background:linear-gradient(135deg,#ffc86b,#ff9d54);box-shadow:0 8px 24px rgba(255,157,84,.26);flex:none}
 .bgo-btn:active{transform:scale(.97)}
@@ -3541,6 +3549,7 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .py-morebody{display:none}
 .py-morebody.open{display:block}
 .py-tabs{display:flex;gap:6px;margin:8px 0 2px}
+.py-tab-ico{flex:none;width:36px;padding:7px 0;border-radius:10px;border:1px solid #2a3560;background:transparent;color:#98a1c4;font-size:13px;cursor:pointer}
 .py-tab{flex:1;padding:7px 6px;border-radius:10px;border:1px solid #2a3560;background:transparent;color:#8a93b8;
   font-size:12px;font-weight:700;cursor:pointer}
 .py-tab.on{background:rgba(255,180,84,.14);border-color:rgba(255,180,84,.55);color:#ffc86b}
@@ -4051,7 +4060,10 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
       // 它下面的实时人数/国家概率条不抄——我们没有那个数据源，编数字就是骗玩家。
       (() => {
         const t = el("div", "boot-theme");
-        t.append(el("span", "theme-chip", "\u4ECA\u65E5\u4E3B\u9898"), el("span", "theme-txt", themeOfToday()));
+        const tb = el("button", "theme-btn", "\u2600 \u6D45\u8272");
+        tb.id = "btn-theme-boot";
+        tb.addEventListener("click", toggleTheme);
+        t.append(el("span", "theme-chip", "\u4ECA\u65E5\u4E3B\u9898"), el("span", "theme-txt", themeOfToday()), tb);
         return t;
       })(),
       // 此刻滚动条：本地模拟的"很多人正在一起走这一生"（无服务端，数字每次开页在本地浮动；不写"世界约有 N 人"）
@@ -4110,7 +4122,7 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
     const tl = el("div", "screen");
     tl.id = "talent";
     const head = el("div", "tl-head");
-    head.append(el("div", "tl-title", "\u5929\u8D4B\u62BD\u5C49 \xB7 \u5341\u8FDE"), el("div", "tl-hint", "\u6700\u591A\u9009 3 \u4E2A \xB7 \u989C\u8272\u8D8A\u91D1\u8D8A\u5C11\u89C1"));
+    head.append(el("div", "tl-title", "\u5929\u8D4B\u62BD\u5C49 \xB7 \u5341\u8FDE"), el("div", "tl-hint", "\u6700\u591A\u9009 3 \u4E2A \xB7 \u989C\u8272\uFF1A\u767D\u2192\u84DD\u2192\u7D2B\u2192\u91D1"));
     const grid = el("div", "tl-grid");
     grid.id = "tlgrid";
     const chosen = el("div", "tl-chosen");
@@ -4198,6 +4210,11 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
       });
       tabs.append(b);
     }
+    const tabsTheme = el("button", "py-tab-ico", "\u2600");
+    tabsTheme.id = "btn-theme-play";
+    tabsTheme.title = "\u6DF1\u6D45\u8272\u5207\u6362";
+    tabsTheme.addEventListener("click", toggleTheme);
+    tabs.append(tabsTheme);
     famBox.classList.remove("active");
     shopBox.classList.remove("active");
     lifeBox.classList.add("active");
@@ -6437,6 +6454,26 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
       bootLiveTimer = null;
     }
   }
+  var lightTheme = false;
+  try {
+    lightTheme = localStorage.getItem("cikou_theme") === "light";
+  } catch {
+  }
+  function syncTheme() {
+    document.body.classList.toggle("light", lightTheme);
+    const b1 = $id("btn-theme-boot"), b2 = $id("btn-theme-play");
+    if (b1) b1.textContent = lightTheme ? "\u263E \u6DF1\u8272" : "\u2600 \u6D45\u8272";
+    if (b2) b2.textContent = lightTheme ? "\u263E" : "\u2600";
+  }
+  function toggleTheme() {
+    lightTheme = !lightTheme;
+    try {
+      localStorage.setItem("cikou_theme", lightTheme ? "light" : "dark");
+    } catch {
+    }
+    syncTheme();
+    vibrate(8);
+  }
   function showScreen(name) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
     $id(name).classList.add("active");
@@ -6447,6 +6484,7 @@ body{display:flex;align-items:center;justify-content:center;overflow:hidden}
     } else stopBootLive();
   }
   buildScreens();
+  syncTheme();
   window.addEventListener("resize", () => {
     var _a;
     if ((_a = $id("boot")) == null ? void 0 : _a.classList.contains("active")) drawBootHero();
